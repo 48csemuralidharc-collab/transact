@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Transaction Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+        }
+        .header {
+            background-color: #2ECC71;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+        }
+        .live-status {
+            background-color: #F8F9F9;
+            text-align: center;
+            padding: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            border-bottom: 1px solid #ddd;
+        }
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            min-width: 600px;
+        }
+        th {
+            background-color: #27AE60;
+            color: white;
+            padding: 12px 8px;
+            text-align: center;
+        }
+        td {
+            padding: 12px 8px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+        .deposit {
+            color: #27AE60;
+            font-weight: bold;
+        }
+        .withdrawal {
+            color: #E74C3C;
+            font-weight: bold;
+        }
+        .balance {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">📡 Live Transaction Dashboard</div>
+<div class="live-status">✅ Live</div>
+
+<div class="table-container">
+<table id="transactionTable">
+<thead>
+<tr>
+<th>Name</th>
+<th>UID</th>
+<th>Date</th>
+<th>Time</th>
+<th>Amount</th>
+<th>Balance</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+</div>
+
+<script>
+const user = { name: "Rahul", uid: "A48843C" };
+
+const transactions = [
+    { date: "18/03/2026", time: "09:15:00", amount: 5000 },
+    { date: "18/03/2026", time: "11:30:45", amount: -1500 },
+    { date: "18/03/2026", time: "14:20:10", amount: -500 },
+    { date: "18/03/2026", time: "18:05:56", amount: 2000 },
+    { date: "18/03/2026", time: "23:29:17", amount: -100 },
+
+    { date: "19/03/2026", time: "08:10:22", amount: 3000 },
+    { date: "19/03/2026", time: "10:45:11", amount: -1200 },
+    { date: "19/03/2026", time: "13:00:00", amount: -800 },
+    { date: "19/03/2026", time: "16:30:45", amount: 1500 },
+    { date: "19/03/2026", time: "20:15:33", amount: -300 },
+
+    { date: "20/03/2026", time: "09:05:12", amount: 4000 },
+    { date: "20/03/2026", time: "12:25:50", amount: -2500 },
+    { date: "20/03/2026", time: "15:45:20", amount: -600 },
+    { date: "20/03/2026", time: "18:55:10", amount: 1000 },
+    { date: "20/03/2026", time: "22:10:05", amount: -200 }
+];
+
+let currentBalance = 0;
+const tbody = document.querySelector("#transactionTable tbody");
+
+transactions.forEach(tx => {
+    currentBalance += tx.amount;
+
+    const isDeposit = tx.amount > 0;
+    const amountClass = isDeposit ? "deposit" : "withdrawal";
+    const amountSign = isDeposit ? "+" : "-";
+
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+        <td>${user.name}</td>
+        <td>${user.uid}</td>
+        <td>${tx.date}</td>
+        <td>${tx.time}</td>
+        <td class="${amountClass}">${amountSign}₹${Math.abs(tx.amount)}</td>
+        <td class="balance">₹${currentBalance}</td>
+    `;
+    tbody.appendChild(tr);
+});
+</script>
+
+</body>
+</html>
